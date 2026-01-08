@@ -1,0 +1,10 @@
+
+# --- generated / logs ---
+analysis_flags/*.log
+lightning_logs/
+**/events.out.tfevents.*
+__pycache__/
+*.pyc
+
+# --- large data (adjust as needed) ---
+*.csv

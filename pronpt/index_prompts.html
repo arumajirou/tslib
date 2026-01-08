@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>汎用プロンプト集（HTML）</title>
+  <style>
+    body{font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; line-height:1.6; margin:24px; max-width:980px;}
+    code, pre{background:#f5f5f5; padding:2px 6px; border-radius:6px;}
+    .card{border:1px solid #e5e5e5; border-radius:14px; padding:16px; margin:14px 0;}
+    .small{font-size:0.95em; color:#333;}
+    a{color:#0b57d0; text-decoration:none;}
+    a:hover{text-decoration:underline;}
+    ul{margin-top:6px;}
+  </style>
+</head>
+<body>
+  <h1>汎用プロンプト集（HTMLテンプレート）</h1>
+  <p class="small">
+    このフォルダには「他のモデルに渡すためのプロンプト」を、用途別にHTMLとして用意しています。
+    すべて <code>{{...}}</code> でプレースホルダ（差し替え項目）を持ちます。
+  </p>
+
+  <div class="card">
+    <h2>使い方（最短）</h2>
+    <ol>
+      <li>目的に近いテンプレートを選び、HTMLを丸ごとモデルに貼り付ける。</li>
+      <li><code>{{USER_TASK}}</code> や <code>{{CONTEXT}}</code> などのプレースホルダを自分の状況で置換。</li>
+      <li>出力がズレたら、<b>Rules</b> の優先順位（「必ず守る」「できれば守る」）を調整。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>ファイル一覧</h2>
+    <ul>
+      <li><a href="prompt_case_01_general_analyst.html">Case 01: 汎用アナリスト（調査・整理・提案）</a></li>
+      <li><a href="prompt_case_02_software_engineer.html">Case 02: ソフトウェア実装（設計→実装→テスト）</a></li>
+      <li><a href="prompt_case_03_data_scientist.html">Case 03: データサイエンス（前処理→分析→評価）</a></li>
+      <li><a href="prompt_case_04_fact_checker.html">Case 04: ファクトチェック（根拠と不確実性の明示）</a></li>
+      <li><a href="prompt_case_05_tutor.html">Case 05: 家庭教師（初心者向け・直感重視）</a></li>
+      <li><a href="prompt_case_06_creative_writer.html">Case 06: クリエイティブ（世界観・制約に沿う創作）</a></li>
+      <li><a href="prompt_case_07_exec_assistant.html">Case 07: 実務アシスタント（段取り・要約・次アクション）</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>プレースホルダ例</h2>
+    <pre><code>{{USER_TASK}}        = やりたいこと（例：TimesFMで推論パイプラインを作りたい）
+{{CONTEXT}}          = 背景・制約（例：Python / GPUなし / データ45万行）
+{{OUTPUT_LANGUAGE}}  = 日本語
+{{DEPTH}}            = 望む深さ（例：短め / 標準 / 詳細）
+{{TOOLS}}            = 使えるツール（例：Python、pandas、PyTorch）
+{{SOURCES}}          = 参照してよい情報（例：公式ドキュメント、論文、社内規程）
+</code></pre>
+  </div>
+
+  <p class="small">
+    注：このHTMLは「モデルに与える指示文」です。Webページとして表示する用途もありますが、
+    目的は“指示を構造化して誤読を減らす”ことです。
+  </p>
+</body>
+</html>
